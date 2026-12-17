@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | ห้องสมุดออนไลน์</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            box-sizing: border-box;
+            width: 390px;
+            max-width: 92%;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: #183153;
+            font-size: 27px;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: #78869a;
+        }
+
+        .login-box label {
+            display: block;
+            margin-top: 20px;
+            color: #183153;
+        }
+
+        .login-box input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #dce2ea;
+            border-radius: 6px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 6px;
+            background: #183153;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .login-box button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #315b85;
+            text-decoration: none;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            color: #d33;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-box">
+        <h1>เข้าสู่ระบบ</h1>
+        <p>ระบบยืม-คืนหนังสือห้องสมุดออนไลน์</p>
+
+        <form id="loginForm">
+            <label for="username">ชื่อผู้ใช้</label>
+            <input type="text" id="username"
+                placeholder="กรอกชื่อผู้ใช้" required>
+
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password"
+                placeholder="กรอกรหัสผ่าน" required>
+
+            <button type="submit" id="loginButton">
+                เข้าสู่ระบบ
+            </button>
+        </form>
+
+        <div id="message"></div>
+
+        <a href="/" class="back-link">กลับหน้าหลัก</a>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const button = document.getElementById('loginButton');
+        const message = document.getElementById('message');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const username =
+                document.getElementById('username').value.trim();
+
+            const password =
+                document.getElementById('password').value;
+
+            button.disabled = true;
+            button.textContent = 'กำลังตรวจสอบ...';
+            message.textContent = '';
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    message.textContent =
+                        result.message || 'เข้าสู่ระบบไม่สำเร็จ';
+
+                    button.disabled = false;
+                    button.textContent = 'เข้าสู่ระบบ';
+                    return;
+                }
+
+                message.style.color = 'green';
+                message.textContent = 'เข้าสู่ระบบสำเร็จ กำลังเข้าสู่เว็บไซต์...';
+
+                window.location.href = result.redirect || '/dashboard';
+
+            } catch (error) {
+                console.error('Login error:', error);
+
+                message.textContent =
+                    'ติดต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบ Node.js';
+
+                button.disabled = false;
+                button.textContent = 'เข้าสู่ระบบ';
+            }
+        });
+    </script>
+</body>
+</html>

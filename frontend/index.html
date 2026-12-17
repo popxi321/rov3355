@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library System | ระบบยืม-คืนหนังสือ</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            📚 LIBRARY<span>SYSTEM</span>
+        </div>
+
+        <nav>
+            <a href="#home">หน้าหลัก</a>
+            <a href="#books">หนังสือ</a>
+            <a href="#borrow">ยืม-คืนหนังสือ</a>
+        </nav>
+
+        <!-- เปลี่ยนจาก alert เป็นลิงก์ไปหน้า Login -->
+        <a href="/login.html" class="login-btn">
+            เข้าสู่ระบบ
+        </a>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="tag">WELCOME TO OUR LIBRARY</p>
+
+            <h1>
+                ค้นพบโลกแห่ง<br>
+                <span>การเรียนรู้</span>
+            </h1>
+
+            <p>
+                ห้องสมุดออนไลน์ แหล่งรวมหนังสือและความรู้<br>
+                พร้อมบริการยืม-คืนหนังสืออย่างสะดวกสบาย
+            </p>
+
+            <a href="#books" class="main-btn">
+                ค้นหาหนังสือ →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
+                alt="ห้องสมุด"
+            >
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+    <section class="stats">
+
+        <div>
+            <h2>10</h2>
+            <p>หมวดหมู่ DDC</p>
+        </div>
+
+        <div>
+            <h2>24/7</h2>
+            <p>เข้าใช้งานได้ทุกเวลา</p>
+        </div>
+
+        <div>
+            <h2>100%</h2>
+            <p>ค้นหาหนังสือออนไลน์</p>
+        </div>
+
+    </section>
+
+
+    <!-- BOOKS SECTION -->
+    <section class="books" id="books">
+
+        <p class="tag">OUR COLLECTION</p>
+
+        <h2>หมวดหมู่หนังสือ</h2>
+
+        <p>เลือกหมวดหมู่ที่คุณสนใจได้เลย</p>
+
+        <!-- รายการหมวดหมู่จาก app.js -->
+        <div class="book-grid" id="categoryList"></div>
+
+
+        <!-- SEARCH BOOKS -->
+        <div class="search-area">
+
+            <h2>ค้นหาหนังสือในห้องสมุด</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หรือเลข DDC..."
+            >
+
+            <!-- ผลการค้นหาจาก app.js -->
+            <div id="bookList" class="book-list"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BORROW SECTION -->
+    <section class="borrow" id="borrow">
+
+        <h2>บริการยืม-คืนหนังสือ</h2>
+
+        <p>
+            ระบบจัดการการยืมและคืนหนังสือออนไลน์
+        </p>
+
+        <a href="/login.html" class="main-btn">
+            เข้าสู่ระบบเพื่อใช้งาน →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Library System | ระบบห้องสมุดออนไลน์
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="app.js"></script>
+
+</body>
+</html>
